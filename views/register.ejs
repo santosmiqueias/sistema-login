@@ -1,0 +1,25 @@
+<%- include('partials/header', { title: 'Criar conta' }) %>
+<h1> Criar conta </h1>
+
+<%- include('partials/errors', { errors }) %>
+
+<form method="post" action="/register" novalidate>
+        <label for="name"> Nome </label>
+        <input id="name" name="name" type="text" autocomplete="name" required maxlength="100" 
+        value="<%= values.name  ?? '' %>">
+
+        <label for="email"> E-mail </label>
+        <input id="email" name="email" type="email" autocomplete="email" required value="<%= values.email  ?? '' %>">
+
+    
+        <label for="password"> Senha </label>
+        <input id="password" name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128">
+
+        <label for="passwordConfirm"> Confirmar senha </label>
+        <input id="passwordConfirm" name="passwordConfirm" type="password" autocomplete="new-password" required minlength="8" maxlength="128">
+   
+    <button type="submit"> Criar conta </button>
+</form>
+
+<p class="muted"> Já tem uma conta? <a href="/login"> Entrar </a> </p>
+<%- include('partials/footer') %>

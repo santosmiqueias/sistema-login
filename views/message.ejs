@@ -1,0 +1,10 @@
+<%- include('partials/header', { title }) %>
+<h1> <%= title %> </h1>
+<p> <%= message %> </p>
+<% if (typeof link !== 'undefined') { %>
+    <p> Olá, <%= user.name %>! </p>
+    <p> <a href="<%= link.href %>"><%= link.text %></a></p>
+<% } else { %>
+    <p> <a href="/"> Voltar ao início </a> </p>
+<% } %>
+<%- include('partials/footer') %>
