@@ -8,11 +8,12 @@ import { checkOrigin } from './middleware/security.js';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 
-export function createApp({ db, config }) {
+export function createApp({ db, config, mailer }) {
     const app = express();
 
     app.locals.db = db;
     app.locals.config = config;
+    app.locals.mailer = mailer;
 
     app.set('trust proxy', config.trustProxy);
     app.set('view engine', 'ejs');

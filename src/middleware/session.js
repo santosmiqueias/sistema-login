@@ -85,3 +85,13 @@ export function requireGuest(req, res, next) {
   if (req.user) return res.redirect('/dashboard');
   next();
 }
+
+export function destroyAllSessionsOfUser(db, userId) {
+  db.prepare('DELETE FROM sessions WHERE user_id = ?').run(userId);
+}
+
+export function cleanupExpired(db) {
+  const now = Date.now();
+  db.prepare('DELETE FROM sessions WHERE expires_at <= ?').run(now);
+  db.prepare('DELETE FROM password_resets WHERE expires_at <= ? OR used_at IS NOT NULL').run(now);
+}
