@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { hashPassword, verifyPassword, DUMMY_HASH } from '../lib/password.js';
 import { normalizeEmail, validateRegistration } from '../lib/validation.js';
 import { createSession, destroySession, requireAuth, requireGuest } from '../middleware/session.js';
+import { rateLimit } from '../middleware/security.js';
 
 const LOGIN_MESSAGES = {
     'logged-out': 'Você saiu da conta.',
@@ -9,6 +10,9 @@ const LOGIN_MESSAGES = {
 
 export function authRouter() {
     const router = Router();
+
+    const loginLimiter = rateLimit({ windowMs: 15 * 60_000, max: 10 });
+    const registerLimiter = rateLimit({ windowMs: 15 * 60_000, max: 5});
     
     router.get('/', (req, res) => {
         res.redirect(req.user ? '/dashboard' : '/login');
@@ -19,7 +23,7 @@ router.get('/register', requireGuest, (req, res) => {
     res.render('register', { errors: [], values: {} });
 });
 
-router.post('/register', requireGuest, async (req, res) => {
+router.post('/register', requireGuest, registerLimiter, async (req, res) => {
     const { db} = req.app.locals;
 
     const name = String(req.body.name ?? '').trim();
@@ -58,7 +62,7 @@ router.get('/login', requireGuest, (req, res) => {
     res.render('login', { error: null, notice, values: {} });
 });
 
-router.post('/login', requireGuest, async (req, res) => {
+router.post('/login', requireGuest, loginLimiter, async (req, res) => {
     const { db } = req.app.locals;
     const email = normalizeEmail(req.body.email);
     const password = String(req.body.password ?? '').slice(0, 128);

@@ -4,6 +4,7 @@ import path from 'path';
 import { fileURLToPath } from 'node:url';
 import { authRouter } from './routes/auth.js';
 import { loadSession } from './middleware/session.js';
+import { checkOrigin } from './middleware/security.js';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 
@@ -20,11 +21,11 @@ export function createApp({ db, config }) {
 
     app.use(helmet({ referrerPolicy: { policy: 'strict-origin-when-cross-origin' } }));
     app.use(express.static(path.join(ROOT, 'public')));
-    app.use(express.urlencoded({ extended: true }));
-
-    // PROVISÓRIO
+    app.use(express.urlencoded({ extended: true, limit: '10kb' }));
 
     app.use(loadSession);
+
+    app.use(checkOrigin);
 
     app.use(authRouter());
     
