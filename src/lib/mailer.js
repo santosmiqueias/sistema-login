@@ -5,7 +5,7 @@ export function createMailer(smtp) {
     if( !smtp.host){
         return {
             async sendPasswordReset(to, link) {
-                console.log('\n========== E-MAIL (modo desenvolvimento ==========');
+                console.log('\n========== E-MAIL (modo desenvolvimento) ==========');
                 console.log('Para: ' + to);
                 console.log('Assunto: Redefinição de senha');
                 console.log('Link: ' + link);
