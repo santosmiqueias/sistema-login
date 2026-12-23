@@ -1,0 +1,8 @@
+<%- include('partials/header', { title: 'Painel' }) %>
+<h1>Bem-vindo(a), <%= user.name %>!</h1>
+<p>Você está logado(a) como <strong><%= user.email %></strong>.</p>
+<p class="muted">
+    Esta página só abre com uma sessão válida. Tente abri-la numa aba anônima: 
+    você será levado(a) para o login.
+</p>
+<%- include('partials/footer') %>

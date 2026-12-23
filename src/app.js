@@ -3,6 +3,7 @@ import helmet from 'helmet';
 import path from 'path';
 import { fileURLToPath } from 'node:url';
 import { authRouter } from './routes/auth.js';
+import { loadSession } from './middleware/session.js';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 
@@ -23,10 +24,7 @@ export function createApp({ db, config }) {
 
     // PROVISÓRIO
 
-    app.use((req, res, next) => {
-        res.locals.user = null;
-        next();
-    });
+    app.use(loadSession);
 
     app.use(authRouter());
     
